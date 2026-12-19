@@ -54,8 +54,8 @@ void main() {
 
     vec4 vPos = gl_Vertex;
 
-    vec3 cameraOffset = fract(cameraPosition);
-    vPos.xyz = floor(vPos.xyz + cameraOffset + 0.5) - cameraOffset;
+    // vec3 cameraOffset = fract(cameraPosition);
+    // vPos.xyz = floor(vPos.xyz + cameraOffset + 0.5) - cameraOffset;
 
     vec4 viewPos = gl_ModelViewMatrix * vPos;
 	localPos = gbufferModelViewInverse * viewPos;
@@ -91,7 +91,7 @@ void main() {
 			if(dot(gl_Color.rgb, vec3(DH_SSS_THRESHOLD_R, DH_SSS_THRESHOLD_G, DH_SSS_THRESHOLD_B)) > 0.0 && dhMaterialId == DH_BLOCK_UNKNOWN) SSSAMOUNT = 0.25;
 		#endif
 
-		if (dhMaterialId == DH_BLOCK_LEAVES) SSSAMOUNT = 1.0;
+		if (dhMaterialId == DH_BLOCK_LEAVES || dhMaterialId == DH_BLOCK_UNKNOWN) SSSAMOUNT = 1.0;
 		if (dhMaterialId == DH_BLOCK_SNOW) SSSAMOUNT = 0.5;
 	#endif
 
